@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Share Task – Python 1D Lists – Year 10 4CP0</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+/* ── hidden radios ── */
+input[type="radio"] { position:absolute; opacity:0; width:0; height:0; pointer-events:none; }
+
+/* ── MCQ answer options ── */
+label.opt {
+  display:block; font-family:'Lato',sans-serif; font-size:14pt;
+  padding:11px 18px; border:2px solid #d0d0d0; border-radius:6px;
+  background:#ffffff; color:#333333; cursor:pointer; margin-bottom:10px;
+  line-height:1.4; user-select:none; -webkit-user-select:none;
+}
+label.opt:hover { background:#e3f2fd; border-color:#007BA6; }
+
+/* ── feedback boxes ── */
+.fb { display:none; font-family:'Lato',sans-serif; font-size:14pt;
+      line-height:1.65; padding:14px 18px; border-radius:6px; margin-top:14px; }
+.fb-ok  { background:#e8f5e9; color:#1b5e20; border:1px solid #81c784; }
+.fb-bad { background:#ffebee; color:#7f0000; border:1px solid #ef9a9a; }
+.reveal-correct { display:none; }
+
+/* ── MCQ CSS engine: correct = b ── */
+#q_a:checked ~ .qbox label.opt,
+#q_b:checked ~ .qbox label.opt,
+#q_c:checked ~ .qbox label.opt,
+#q_d:checked ~ .qbox label.opt { pointer-events:none; cursor:default; }
+
+#q_b:checked ~ .qbox label[for="q_b"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q_b:checked ~ .qbox .fb-ok         { display:block; }
+#q_b:checked ~ .qbox .reveal-correct { display:block; }
+
+#q_a:checked ~ .qbox label[for="q_a"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q_a:checked ~ .qbox label[for="q_b"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q_a:checked ~ .qbox .fb-bad-a        { display:block; }
+
+#q_c:checked ~ .qbox label[for="q_c"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q_c:checked ~ .qbox label[for="q_b"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q_c:checked ~ .qbox .fb-bad-c        { display:block; }
+
+#q_d:checked ~ .qbox label[for="q_d"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q_d:checked ~ .qbox label[for="q_b"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q_d:checked ~ .qbox .fb-bad-d        { display:block; }
+
+</style>
+</head>
+
+<body style="margin:0;padding:0;background:#f5f5f5;font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;">
+<div style="max-width:900px;margin:0 auto;padding:0 0 60px;">
+
+<!-- ══════════════════════════════════════════
+     HEADER BANNER
+══════════════════════════════════════════ -->
+<div style="background:#007BA6;padding:28px 40px 24px;">
+  <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;color:rgba(255,255,255,0.72);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">
+    Pearson Edexcel iGCSE &nbsp;·&nbsp; Computer Science 4CP0 &nbsp;·&nbsp; Year 10
+  </div>
+  <div style="font-family:'Lato',sans-serif;font-size:22pt;font-weight:700;color:#ffffff;margin:0 0 5px;">
+    &#128257; Share Task &mdash; Python 1D Lists
+  </div>
+  <div style="font-family:'Lato',sans-serif;font-size:13pt;color:rgba(255,255,255,0.88);">
+    Answer the question &nbsp;&middot;&nbsp; Check your answer
+  </div>
+  <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+    <span style="background:rgba(255,255,255,0.2);color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; ~5 minutes</span>
+    <span style="background:rgba(255,255,255,0.2);color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; 1 question</span>
+    <span style="background:rgba(255,255,255,0.2);color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; Index referencing &amp; len()</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MAIN CONTENT
+══════════════════════════════════════════ -->
+<div style="padding:36px 40px 0;">
+
+  <!-- Task label -->
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:22px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">Q</div>
+    <div style="font-family:'Lato',sans-serif;font-size:18pt;font-weight:700;color:#007BA6;">The Question</div>
+    <div style="margin-left:auto;font-family:'Lato',sans-serif;font-size:10pt;font-weight:700;color:#007BA6;background:#e3f2fd;padding:4px 12px;border-radius:20px;white-space:nowrap;border:1px solid #b3d4e8;flex-shrink:0;">&#9733; Exam style</div>
+  </div>
+
+  <!-- Scenario box -->
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:18px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#007BA6;margin-bottom:10px;">Scenario</div>
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0;">
+      A programmer stores the daily high temperatures (in &deg;C) for one week in a Python list:
+    </p>
+  </div>
+
+  <!-- Code block -->
+  <div style="background:#1e1e2e;border-radius:6px;padding:16px 22px;margin-bottom:18px;overflow-x:auto;">
+    <code style="font-family:'Courier New',Courier,monospace;font-size:13pt;line-height:1.9;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#cba6f7;">temps</span> <span style="color:#89dceb;">=</span> <span style="color:#fab387;">[</span><span style="color:#b5cea8;">14</span><span style="color:#cdd6f4;">, </span><span style="color:#b5cea8;">17</span><span style="color:#cdd6f4;">, </span><span style="color:#b5cea8;">21</span><span style="color:#cdd6f4;">, </span><span style="color:#b5cea8;">19</span><span style="color:#cdd6f4;">, </span><span style="color:#b5cea8;">23</span><span style="color:#cdd6f4;">, </span><span style="color:#b5cea8;">25</span><span style="color:#cdd6f4;">, </span><span style="color:#b5cea8;">18</span><span style="color:#fab387;">]</span>
+
+<span style="color:#89b4fa;">print</span><span style="color:#cdd6f4;">(temps[</span><span style="color:#b5cea8;">4</span><span style="color:#cdd6f4;">])</span>
+<span style="color:#89b4fa;">print</span><span style="color:#cdd6f4;">(</span><span style="color:#89b4fa;">len</span><span style="color:#cdd6f4;">(temps))</span>
+<span style="color:#89b4fa;">print</span><span style="color:#cdd6f4;">(temps[</span><span style="color:#89b4fa;">len</span><span style="color:#cdd6f4;">(temps) </span><span style="color:#89dceb;">-</span> <span style="color:#b5cea8;">1</span><span style="color:#cdd6f4;">])</span></code>
+  </div>
+
+  <!-- The question itself -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:4px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:12px;">&#10003; What are the three lines of output produced by this program?</div>
+    <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#555555;margin-bottom:14px;">Think carefully about zero-based indexing and what <code style="font-family:'Courier New',monospace;background:#f0f0f0;padding:1px 5px;border-radius:3px;">len()</code> returns before choosing your answer.</div>
+
+    <input type="radio" id="q_a" name="q">
+    <input type="radio" id="q_b" name="q">
+    <input type="radio" id="q_c" name="q">
+    <input type="radio" id="q_d" name="q">
+
+    <div class="qbox">
+      <label for="q_a" class="opt">
+        <span style="display:inline-block;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;border-radius:4px;padding:1px 9px;margin-right:10px;">A</span>
+        <code style="font-family:'Courier New',monospace;">23</code> &nbsp;&nbsp; <code style="font-family:'Courier New',monospace;">7</code> &nbsp;&nbsp; <code style="font-family:'Courier New',monospace;">18</code>
+      </label>
+      <label for="q_b" class="opt">
+        <span style="display:inline-block;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;border-radius:4px;padding:1px 9px;margin-right:10px;">B</span>
+        <code style="font-family:'Courier New',monospace;">23</code> &nbsp;&nbsp; <code style="font-family:'Courier New',monospace;">7</code> &nbsp;&nbsp; <code style="font-family:'Courier New',monospace;">18</code>
+        <span style="color:#888;font-size:12pt;margin-left:8px;">&mdash; with each value on its own line</span>
+      </label>
+      <label for="q_c" class="opt">
+        <span style="display:inline-block;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;border-radius:4px;padding:1px 9px;margin-right:10px;">C</span>
+        <code style="font-family:'Courier New',monospace;">19</code> &nbsp;&nbsp; <code style="font-family:'Courier New',monospace;">7</code> &nbsp;&nbsp; <code style="font-family:'Courier New',monospace;">18</code>
+      </label>
+      <label for="q_d" class="opt">
+        <span style="display:inline-block;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;border-radius:4px;padding:1px 9px;margin-right:10px;">D</span>
+        <code style="font-family:'Courier New',monospace;">23</code> &nbsp;&nbsp; <code style="font-family:'Courier New',monospace;">6</code> &nbsp;&nbsp; <code style="font-family:'Courier New',monospace;">25</code>
+      </label>
+
+      <!-- ── CORRECT: B ── -->
+      <div class="fb fb-ok">
+        &#10003; <strong>Correct!</strong> Here is the full working:
+        <div class="reveal-correct">
+          <div style="background:#1e1e2e;border-radius:6px;padding:14px 18px;margin-top:12px;overflow-x:auto;">
+            <code style="font-family:'Courier New',Courier,monospace;font-size:12pt;line-height:1.9;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#6c7086;"># temps = [14, 17, 21, 19, 23, 25, 18]
+#  idx:    [0,   1,  2,  3,  4,  5,  6]</span>
+
+<span style="color:#89b4fa;">print</span><span style="color:#cdd6f4;">(temps[</span><span style="color:#b5cea8;">4</span><span style="color:#cdd6f4;">])</span>          <span style="color:#6c7086;"># index 4 → 23</span>
+<span style="color:#89b4fa;">print</span><span style="color:#cdd6f4;">(</span><span style="color:#89b4fa;">len</span><span style="color:#cdd6f4;">(temps))</span>       <span style="color:#6c7086;"># 7 items → 7</span>
+<span style="color:#89b4fa;">print</span><span style="color:#cdd6f4;">(temps[</span><span style="color:#89b4fa;">len</span><span style="color:#cdd6f4;">(temps)</span><span style="color:#89dceb;">-</span><span style="color:#b5cea8;">1</span><span style="color:#cdd6f4;">])</span> <span style="color:#6c7086;"># temps[7-1] = temps[6] → 18</span></code>
+          </div>
+          <div style="margin-top:14px;">
+            <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#1b5e20;">
+              <strong>Three key points to remember:</strong>
+              <ul style="margin:8px 0 0;padding-left:1.4em;line-height:1.8;">
+                <li>Python lists use <strong>zero-based indexing</strong> — the first element is at index <code style="font-family:'Courier New',monospace;">0</code>, so index <code style="font-family:'Courier New',monospace;">4</code> is the <em>fifth</em> element (23).</li>
+                <li><code style="font-family:'Courier New',monospace;">len(temps)</code> counts the <em>number of items</em> — 7 — not the last index.</li>
+                <li><code style="font-family:'Courier New',monospace;">len(temps) - 1</code> gives the <em>last valid index</em> (6), which holds 18. This is equivalent to <code style="font-family:'Courier New',monospace;">temps[-1]</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── WRONG: A ── -->
+      <div class="fb fb-bad fb-bad-a">
+        &#10007; <strong>Not quite.</strong> Your values for the first and third lines are correct (23 and 18), but re-read how Python&rsquo;s <code style="font-family:'Courier New',monospace;">print()</code> works &mdash; each call to <code style="font-family:'Courier New',monospace;">print()</code> outputs on its <strong>own separate line</strong>. The output would not appear all on one line. Also double-check <code style="font-family:'Courier New',monospace;">len(temps)</code> &mdash; does it return the last index, or the number of items?
+      </div>
+
+      <!-- ── WRONG: C ── -->
+      <div class="fb fb-bad fb-bad-c">
+        &#10007; <strong>Not quite.</strong> Check your index carefully. Python uses <strong>zero-based indexing</strong>, so counting starts at 0 not 1:
+        <div style="margin-top:10px;font-family:'Courier New',monospace;font-size:12pt;background:#fff8f8;border:1px solid #ef9a9a;border-radius:6px;padding:10px 14px;line-height:1.9;">
+          temps[0]=14 &nbsp;&middot;&nbsp; temps[1]=17 &nbsp;&middot;&nbsp; temps[2]=21 &nbsp;&middot;&nbsp; temps[3]=19 &nbsp;&middot;&nbsp; <span style="font-weight:700;color:#C62828;">temps[4]=23</span>
+        </div>
+        <div style="margin-top:8px;">Index 4 gives <strong>23</strong>, not 19. Index 3 would give 19 &mdash; a classic off-by-one mistake.</div>
+      </div>
+
+      <!-- ── WRONG: D ── -->
+      <div class="fb fb-bad fb-bad-d">
+        &#10007; <strong>Not quite.</strong> You have the right first value (23), but there are two errors to unpick:
+        <ul style="margin:10px 0 0;padding-left:1.4em;line-height:1.9;">
+          <li><code style="font-family:'Courier New',monospace;">len(temps)</code> returns <strong>7</strong> (the count of items), not 6. There are seven temperatures in the list.</li>
+          <li><code style="font-family:'Courier New',monospace;">temps[len(temps) - 1]</code> evaluates to <code style="font-family:'Courier New',monospace;">temps[6]</code>, which is <strong>18</strong> &mdash; the last element. Index 5 holds 25 (the second-to-last), not the last.</li>
+        </ul>
+      </div>
+    </div>
+  </div><!-- end question card -->
+
+  <!-- ── Closing strip ── -->
+  <div style="border-left:4px solid #00796B;background:#e8f5e9;padding:13px 18px;border-radius:0 6px 6px 0;margin-top:28px;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;font-style:italic;color:#00796B;line-height:1.6;margin:0;">
+      Well done for completing the Share Task! Be ready to discuss your answer &mdash; your teacher will go through the solution with the class.
+    </p>
+  </div>
+
+</div><!-- /padding -->
+</div><!-- /max-width -->
+</body>
+</html>
